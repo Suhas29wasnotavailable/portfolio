@@ -3,38 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
-      content="Suhas — Computer Science student based in Bengaluru, India. AI systems, software and artwork."
+      content="Suhas Srivathsasa Y — AI engineering student in Bengaluru. Retrieval systems, simulators and ML tools that report their own failures, each one running live inside this site."
     />
-    <meta name="theme-color" content="#050508" />
-    <title>Suhas Y — Portfolio</title>
+    <meta property="og:title" content="Suhas Srivathsasa Y — Field Atlas" />
+    <meta
+      property="og:description"
+      content="A portfolio you travel across instead of scrolling down. Nine plates, eight projects, every one of them working in the page."
+    />
+    <meta name="theme-color" content="#ece7db" />
+    <title>Suhas Srivathsasa Y — Field Atlas</title>
     <style>
-      /* Painted before any JS/CSS loads — prevents a flash of the wrong theme.
-         Only <html> carries the backdrop; <body> stays transparent so the
-         fixed BackgroundFX canvas behind it shows through. */
-      html {
-        background: #050508;
-      }
-      html[data-theme='light'] {
-        background: #f4f3ee;
-      }
+      html { background: #ece7db; }
+      html[data-theme='night'] { background: #12110e; }
     </style>
     <script>
-      /* Apply the saved theme before first paint (defaults to dark). */
+      /* Apply the saved theme before first paint. */
       (function () {
         try {
-          var t = localStorage.getItem('theme');
-          document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
+          var t = localStorage.getItem('atlas-theme');
+          if (t === 'night' || t === 'paper') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
       })();
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; font-family: Georgia, serif">
+        <h1>Suhas Srivathsasa Y</h1>
+        <p>AI engineering student, Manipal Institute of Technology, Bengaluru.</p>
+        <p>
+          This site needs JavaScript to move around. Without it:
+          <a href="mailto:ys.suhas29@gmail.com">ys.suhas29@gmail.com</a> ·
+          <a href="https://github.com/Suhas29wasnotavailable">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/suhassrivathsasay">LinkedIn</a> ·
+          <a href="/assets/resume.pdf">Résumé (PDF)</a>
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

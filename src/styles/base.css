@@ -1,0 +1,346 @@
+/* ------------------------------------------------------------------ */
+/*  Tokens                                                             */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --paper: #ece7db;
+  --paper-2: #e2dccd;
+  --paper-3: #d6cfbd;
+  --ink: #17150f;
+  --ink-2: #4b473c;
+  --ink-3: #857f6e;
+  --rule: rgba(23, 21, 15, 0.16);
+  --rule-strong: rgba(23, 21, 15, 0.55);
+  --grid: rgba(23, 21, 15, 0.055);
+  --red: #d2341b;
+  --blue: #1c3fbd;
+  --green: #3c7a2a;
+  --photo-blend: multiply;
+
+  --display: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --d-stretch: 82%;
+  --d-weight: 600;
+  --d-track: -0.04em;
+  --text: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Martian Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --bar: 56px;
+  --status: 30px;
+  --gutter: clamp(18px, 6.4vw, 104px);
+  --vh: 100vh;
+  --ease: cubic-bezier(0.7, 0, 0.2, 1);
+  color-scheme: light;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --vh: 100dvh;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='paper']) {
+    --paper: #12110e;
+    --paper-2: #1b1a15;
+    --paper-3: #26241d;
+    --ink: #ece7db;
+    --ink-2: #b9b3a2;
+    --ink-3: #807a6a;
+    --rule: rgba(236, 231, 219, 0.16);
+    --rule-strong: rgba(236, 231, 219, 0.55);
+    --grid: rgba(236, 231, 219, 0.045);
+    --red: #ff5b3d;
+    --blue: #8aa4ff;
+    --green: #8cc56b;
+    --photo-blend: normal;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='night'] {
+  --paper: #12110e;
+  --paper-2: #1b1a15;
+  --paper-3: #26241d;
+  --ink: #ece7db;
+  --ink-2: #b9b3a2;
+  --ink-3: #807a6a;
+  --rule: rgba(236, 231, 219, 0.16);
+  --rule-strong: rgba(236, 231, 219, 0.55);
+  --grid: rgba(236, 231, 219, 0.045);
+  --red: #ff5b3d;
+  --blue: #8aa4ff;
+  --green: #8cc56b;
+  --photo-blend: normal;
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reset                                                              */
+/* ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 16.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img,
+video,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Type roles                                                         */
+/* ------------------------------------------------------------------ */
+
+.mono,
+.label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-stretch: 87.5%;
+  font-weight: 450;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.label {
+  color: var(--ink-3);
+}
+
+.display {
+  font-family: var(--display);
+  font-stretch: var(--d-stretch);
+  font-weight: var(--d-weight);
+  line-height: 0.9;
+  letter-spacing: var(--d-track);
+  text-wrap: balance;
+}
+
+/* Annotations are written the way they would be in source: as comments. */
+.cmt {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-stretch: 87.5%;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  color: var(--green);
+}
+
+/* Syntax colours for the few code fragments on the sheet. */
+.tok-k { color: var(--red); }
+.tok-s { color: var(--green); }
+.tok-n { color: var(--blue); }
+.tok-c { color: var(--ink-3); }
+.tok-f { color: var(--ink); font-weight: 650; }
+
+.cmd {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-stretch: 87.5%;
+  letter-spacing: 0;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.cmd::before {
+  content: '$ ';
+  color: var(--red);
+  font-weight: 600;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--red);
+  animation: caret 1.1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.25s ease;
+}
+.link:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Shared small parts ------------------------------------------------ */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-stretch: 87.5%;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 8px 3px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-stretch: 87.5%;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 12px 16px 11px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    translate 0.15s;
+}
+.btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn:active {
+  translate: 0 1px;
+}
+.btn.solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn.solid:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Shell prompt                                                       */
+/* ------------------------------------------------------------------ */
+
+.prompt-line {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-stretch: 87.5%;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.ps1 {
+  color: var(--ink-3);
+}
+.ps1 b {
+  color: var(--green);
+  font-weight: 600;
+}
+.ps1 i {
+  font-style: normal;
+  color: var(--red);
+}
+.ps-cmd {
+  font-weight: 500;
+}
+.ps-note {
+  color: var(--ink-3);
+}

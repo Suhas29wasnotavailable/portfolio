@@ -1,24 +1,19 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-// Fonts are bundled locally so the site is fully self-contained.
-import '@fontsource-variable/inter/index.css';
-import '@fontsource-variable/space-grotesk/index.css';
-import '@fontsource-variable/fraunces/opsz.css';
-import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource/ibm-plex-mono/600.css';
+// Two families, both bundled locally so the site makes no font requests.
+import '@fontsource-variable/instrument-sans/wdth.css';
+import '@fontsource-variable/martian-mono/wdth.css';
 
-import './index.css';
+import './styles/base.css';
+import './styles/atlas.css';
+import './styles/plates.css';
+import './styles/projects.css';
+import './styles/demos.css';
 import App from './App.tsx';
-
-// The experience is authored to begin at the ASCII introduction.
-if ('scrollRestoration' in history) {
-  history.scrollRestoration = 'manual';
-}
-window.scrollTo(0, 0);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
-  </StrictMode>
+  </StrictMode>,
 );

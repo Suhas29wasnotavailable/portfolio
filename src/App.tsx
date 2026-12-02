@@ -1,46 +1,47 @@
-import { useEffect } from 'react';
-import { initSmoothScroll, destroySmoothScroll, prefersReducedMotion } from './lib/scroll';
+import Atlas from './atlas/Atlas';
+import Chrome from './atlas/Chrome';
+import ProjectView from './projects/ProjectView';
+import Palette from './atlas/Palette';
+import type { PlateDef } from './atlas/route';
 
-import TargetCursor from './components/reactbits/TargetCursor';
-import Navbar from './components/ui/Navbar';
-import BackgroundFX from './components/ui/BackgroundFX';
+import Home from './plates/Home';
+import About from './plates/About';
+import Experience from './plates/Experience';
+import Projects from './plates/Projects';
+import Skills from './plates/Skills';
+import GitHub from './plates/GitHub';
+import Certificates from './plates/Certificates';
+import Artwork from './plates/Artwork';
+import Contact from './plates/Contact';
 
-import Intro from './components/sections/Intro';
-import Home from './components/sections/Home';
-import About from './components/sections/About';
-import Experience from './components/sections/Experience';
-import Projects from './components/sections/Projects';
-import ArtworkGallery from './components/sections/ArtworkGallery';
-import Contact from './components/sections/Contact';
+const PLATE_VIEWS: Record<string, () => React.ReactNode> = {
+  home: Home,
+  about: About,
+  experience: Experience,
+  projects: Projects,
+  skills: Skills,
+  github: GitHub,
+  certificates: Certificates,
+  artwork: Artwork,
+  contact: Contact,
+};
 
-/**
- * Flow: ASCII introduction → Home → About → Experience → Projects →
- * Artwork → Contact, bound together by smooth scroll and a cursor
- * effect that appears only over interactive elements.
- */
+const renderPlate = (p: PlateDef) => {
+  const View = PLATE_VIEWS[p.id];
+  return <View />;
+};
+
 export default function App() {
-  useEffect(() => {
-    if (!prefersReducedMotion()) initSmoothScroll();
-    return () => destroySmoothScroll();
-  }, []);
-
   return (
-    <>
-      <BackgroundFX />
-
-      <TargetCursor targetSelector=".cursor-target" cursorColor="#8fbf55" activeOnly />
-
-      <Navbar />
-
-      <main>
-        <Intro />
-        <Home />
-        <About />
-        <Experience />
-        <Projects />
-        <ArtworkGallery />
-        <Contact />
-      </main>
-    </>
+    <Atlas
+      render={renderPlate}
+      overlay={
+        <>
+          <ProjectView />
+          <Palette />
+        </>
+      }
+      chrome={(s) => <Chrome {...s} />}
+    />
   );
 }
